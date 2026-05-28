@@ -1,0 +1,35 @@
+{
+  "name": "mcp-doctor",
+  "version": "0.1.0",
+  "description": "Diagnose and discover Claude Desktop / Claude Code MCP servers. CLI health-checks your installed servers + browses the live MCP index.",
+  "bin": {
+    "mcp-doctor": "index.js"
+  },
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "claude-desktop",
+    "claude-code",
+    "anthropic",
+    "mcp-doctor",
+    "developer-tools",
+    "cli",
+    "diagnostics"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/linny006/mcp-doctor.git"
+  },
+  "homepage": "https://github.com/linny006/mcp-doctor",
+  "license": "MIT",
+  "author": "linny006"
+}
