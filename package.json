@@ -1,6 +1,6 @@
 {
   "name": "mcp-doctor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Diagnose and discover Claude Desktop / Claude Code MCP servers. CLI health-checks your installed servers + browses the live MCP index.",
   "bin": {
     "mcp-doctor": "index.js"

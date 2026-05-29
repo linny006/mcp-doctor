@@ -13,7 +13,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const INDEX_URL = 'https://raw.githubusercontent.com/linny006/mcp-servers-live/master/data/items.json';
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 // ── ANSI colors ────────────────────────────────────────────────────
 const C = {
@@ -180,8 +180,10 @@ async function cmdList() {
   console.log(c('bold', `\n📚 Available MCP servers (linny006/mcp-servers-live)`));
   console.log(c('dim', `   Live index, refreshed every 15 minutes.\n`));
   const items = await fetchJSON(INDEX_URL);
-  const withInstall = items.filter(i => i.install_info && i.install_info.install_cmd);
-  console.log(c('bold', `  ⚡ ${withInstall.length} of ${items.length} have detected install commands\n`));
+  const withInstall = items
+    .filter(i => i.install_info && i.install_info.install_cmd)
+    .sort((a, b) => (b.stars || 0) - (a.stars || 0));
+  console.log(c('bold', `  ⚡ ${withInstall.length} of ${items.length} have detected install commands (most-starred first)\n`));
 
   withInstall.slice(0, 30).forEach((item, i) => {
     const name = c('bold', item.name);
